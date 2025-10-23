@@ -1,0 +1,111 @@
+# Case Maker Configuration
+
+# Jira Integration
+jira:
+  url: "https://your-company.atlassian.net"
+  api_token_env: "JIRA_API_TOKEN"  # Environment variable name
+  project_key: "PROJ"
+  timeout: 30
+
+# AI Model Configuration
+ai:
+  default_model: "openai:gpt-4-mini"
+  temperature: 0.7
+  max_tokens: 4000
+  
+  # Alternative models
+  models:
+    openai:
+      - "openai:gpt-4-mini"
+      - "openai:gpt-4"
+      - "openai:gpt-3.5-turbo"
+    anthropic:
+      - "anthropic:claude-3-sonnet"
+      - "anthropic:claude-3-opus"
+    google:
+      - "google:gemini-pro"
+
+# Coverage Configuration
+coverage:
+  threshold: 75  # Minimum coverage percentage required
+  max_regeneration_attempts: 3
+  
+  weights:
+    code_coverage: 0.4
+    ui_coverage: 0.3
+    scenario_coverage: 0.3
+
+# Test Quality Configuration
+quality:
+  threshold: 80  # Minimum quality score (0-100)
+  max_reflection_iterations: 3
+  
+  checks:
+    - assertions_present
+    - proper_waits
+    - stable_selectors
+    - error_handling
+    - screenshot_on_failure
+
+# Playwright Configuration
+playwright:
+  browser: "chromium"  # chromium, firefox, webkit
+  headless: true
+  timeout: 30000  # milliseconds
+  screenshot_on_failure: true
+  video: false
+  trace: false
+  
+  browsers:
+    chromium:
+      args:
+        - "--no-sandbox"
+        - "--disable-setuid-sandbox"
+    firefox:
+      args: []
+    webkit:
+      args: []
+
+# Test Generation Configuration
+test_generation:
+  language: "typescript"  # typescript or javascript
+  framework: "playwright"
+  
+  patterns:
+    - "page_object_model"
+    - "data_driven"
+    - "behavior_driven"
+  
+  best_practices:
+    use_data_testid: true
+    add_screenshots: true
+    add_error_handling: true
+    add_retries: true
+
+# Directory Configuration
+directories:
+  test_output: "tests/generated"
+  screenshots: "tests/screenshots"
+  reports: "tests/reports"
+  coverage: "coverage"
+
+# Logging Configuration
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/case_maker.log"
+  console: true
+
+# MCP Configuration
+mcp:
+  enabled: true
+  server_url: "localhost:3000"
+  timeout: 60
+  
+# Workflow Configuration
+workflow:
+  parallel_execution: true
+  max_workers: 4
+  retry_failed_steps: true
+  max_retries: 2
+
